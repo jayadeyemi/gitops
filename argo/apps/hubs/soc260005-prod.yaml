@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: soc260005-prod
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: jhub-prod
+  source:
+    repoURL: https://gitlab.com/jetstream-cloud/jetstream2/eot/hubs/config.git
+    targetRevision: soc260005-prod-v2026-02-24T2126Z
+    path: .
+    plugin:
+      name: helm-secrets
+      env:
+        - name: HELM_CHART
+          value: jupyterhub/jupyterhub
+        - name: HELM_VERSION
+          value: 4.3.2
+        - name: VALUES_1
+          value: projects/soc260005/values/base.yaml
+        - name: VALUES_2
+          value: projects/soc260005/values/prod.yaml
+        - name: VALUES_3
+          value: projects/soc260005/secrets/prod.sops.yaml
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
