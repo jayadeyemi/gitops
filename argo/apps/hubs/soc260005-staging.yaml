@@ -12,7 +12,7 @@ spec:
     namespace: jhub-staging
   source:
     repoURL: https://gitlab.com/jetstream-cloud/jetstream2/eot/hubs/config.git
-    targetRevision: staging
+    targetRevision: main
     path: .
     plugin:
       name: helm-secrets
