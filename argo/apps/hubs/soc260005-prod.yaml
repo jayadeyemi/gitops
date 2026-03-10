@@ -12,7 +12,7 @@ spec:
     namespace: jhub-prod
   source:
     repoURL: https://gitlab.com/jetstream-cloud/jetstream2/eot/hubs/config.git
-    targetRevision: soc260005-prod-v2026-03-10T0027Z
+    targetRevision: soc260005-prod-v2026-03-10T0137Z
     path: .
     plugin:
       name: helm-secrets
