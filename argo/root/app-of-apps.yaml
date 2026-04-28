@@ -1,22 +1,16 @@
-apiVersion: argoproj.io/v1alpha1
-kind: Application
+apiVersion: v1
+kind: ConfigMap
 metadata:
-  name: hub-apps
+  name: hub-apps-legacy-disabled
   namespace: argocd
-spec:
-  project: default
-  destination:
-    server: https://kubernetes.default.svc
-    namespace: argocd
-  source:
-    repoURL: https://gitlab.com/jetstream-cloud/jetstream2/eot/hubs/gitops.git
-    targetRevision: main
-    path: argo/apps
-    directory:
-      recurse: true
-  syncPolicy:
-    automated:
-      prune: true
-      selfHeal: true
-    syncOptions:
-      - CreateNamespace=true
+data:
+  README.md: |
+    Legacy aggregate root disabled.
+
+    Root cause:
+    - One Argo root recursed every hub app under `argo/apps`.
+    - When applied on one cluster, it instantiated every hub app there.
+
+    Use cluster-scoped roots instead:
+    - `argo/root/nairr250532-hub-apps.yaml`
+    - `argo/root/soc260005-hub-apps.yaml`

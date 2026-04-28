@@ -10,6 +10,12 @@ stages:
 - secret-detection
 variables:
   SECRET_DETECTION_ENABLED: 'true'
+cluster_root_validation:
+  stage: test
+  image: python:3.12
+  script:
+  - pip install --quiet pyyaml
+  - python3 scripts/validate_cluster_roots.py
 secret_detection:
   stage: secret-detection
 include:
