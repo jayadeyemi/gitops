@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: ancillary-hubs
+  namespace: argocd
+spec:
+  description: Cluster-local hub apps for the Ancillary community JupyterHub cluster.
+  sourceRepos:
+    - https://gitlab.com/jetstream-cloud/jetstream2/eot/hubs/config.git
+    - https://gitlab.com/jetstream-cloud/jetstream2/eot/hubs/gitops.git
+  destinations:
+    - namespace: argocd
+      server: https://kubernetes.default.svc
+    - namespace: registry-cache
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+  namespaceResourceWhitelist:
+    - group: '*'
+      kind: '*'

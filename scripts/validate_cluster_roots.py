@@ -14,6 +14,10 @@ ARGO_ROOT = ROOT / "argo"
 ROOT_DIR = ARGO_ROOT / "root"
 
 SAFE_ROOTS = {
+    "ancillary-hub-apps.yaml": {
+        "name": "ancillary-hub-apps",
+        "path": "argo/clusters/ancillary",
+    },
     "nairr250532-hub-apps.yaml": {
         "name": "nairr250532-hub-apps",
         "path": "argo/clusters/nairr250532",
@@ -95,11 +99,18 @@ def main() -> int:
     for file_name, expected in SAFE_ROOTS.items():
         validate_root(ROOT_DIR / file_name, expected, errors)
 
+    validate_project("ancillary-hubs", {"argocd", "registry-cache"}, errors)
     validate_project("nairr250532-hubs", {"argocd", "jhub"}, errors)
     validate_project("soc260005-hubs", {"argocd", "jhub-staging", "jhub-prod"}, errors)
 
+    validate_apps("ancillary", "ancillary-hubs", {"registry-cache.yaml"}, errors)
     validate_apps("nairr250532", "nairr250532-hubs", {"nairr250532-main.yaml"}, errors)
     validate_apps("soc260005", "soc260005-hubs", {"soc260005-staging.yaml", "soc260005-prod.yaml"}, errors)
+    validate_cluster_bundle(
+        "ancillary",
+        ["project.yaml", "registry-cache.yaml"],
+        errors,
+    )
     validate_cluster_bundle(
         "nairr250532",
         ["project.yaml", "nairr250532-main.yaml"],
