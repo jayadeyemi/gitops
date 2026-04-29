@@ -24,8 +24,5 @@ spec:
         - name: VALUES_1
           value: projects/ancillary/values/registry-cache.yaml
   syncPolicy:
-    automated:
-      prune: true
-      selfHeal: true
     syncOptions:
       - CreateNamespace=true
