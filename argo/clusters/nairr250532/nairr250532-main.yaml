@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nairr250532-main
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  project: nairr250532-hubs
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: jhub
+  source:
+    repoURL: https://gitlab.com/jetstream-cloud/jetstream2/eot/hubs/config.git
+    targetRevision: main
+    path: .
+    plugin:
+      name: helm-secrets
+      env:
+        - name: HELM_CHART
+          value: jupyterhub/jupyterhub
+        - name: HELM_VERSION
+          value: 4.3.2
+        - name: VALUES_1
+          value: projects/nairr250532/values/base.yaml
+        - name: VALUES_2
+          value: projects/nairr250532/values/prod.yaml
+        - name: VALUES_3
+          value: projects/nairr250532/secrets/prod.sops.yaml
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: soc260005-hubs
+  namespace: argocd
+spec:
+  description: Cluster-local hub apps for SOC260005 only.
+  sourceRepos:
+    - https://gitlab.com/jetstream-cloud/jetstream2/eot/hubs/config.git
+    - https://gitlab.com/jetstream-cloud/jetstream2/eot/hubs/gitops.git
+  destinations:
+    - namespace: argocd
+      server: https://kubernetes.default.svc
+    - namespace: jhub-staging
+      server: https://kubernetes.default.svc
+    - namespace: jhub-prod
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+  namespaceResourceWhitelist:
+    - group: '*'
+      kind: '*'
