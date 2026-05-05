@@ -1,10 +1,10 @@
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
-  name: ancillary-hubs
+  name: community-hubs
   namespace: argocd
 spec:
-  description: Cluster-local hub apps for the Ancillary community JupyterHub cluster.
+  description: Cluster-local apps for the Jetstream2 community hub.
   sourceRepos:
     - https://gitlab.com/jetstream-cloud/jetstream2/eot/hubs/config.git
     - https://gitlab.com/jetstream-cloud/jetstream2/eot/hubs/gitops.git
