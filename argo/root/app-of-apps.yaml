@@ -12,5 +12,6 @@ data:
     - When applied on one cluster, it instantiated every hub app there.
 
     Use cluster-scoped roots instead:
+    - `argo/root/community-hub-apps.yaml`
     - `argo/root/nairr250532-hub-apps.yaml`
     - `argo/root/soc260005-hub-apps.yaml`

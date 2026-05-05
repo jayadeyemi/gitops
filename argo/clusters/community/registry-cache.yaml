@@ -1,12 +1,12 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: ancillary-registry-cache
+  name: community-registry-cache
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-wave: "1"
 spec:
-  project: ancillary-hubs
+  project: community-hubs
   destination:
     server: https://kubernetes.default.svc
     namespace: registry-cache
@@ -18,11 +18,11 @@ spec:
       name: helm-secrets
       env:
         - name: HELM_CHART
-          value: projects/ancillary/charts/registry-cache
+          value: projects/community/charts/registry-cache
         - name: HELM_VERSION
           value: 0.1.0
         - name: VALUES_1
-          value: projects/ancillary/values/registry-cache.yaml
+          value: projects/community/values/registry-cache.yaml
   syncPolicy:
     syncOptions:
       - CreateNamespace=true

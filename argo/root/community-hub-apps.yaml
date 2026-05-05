@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: ancillary-hub-apps
+  name: community-hub-apps
   namespace: argocd
 spec:
   project: default
@@ -11,7 +11,7 @@ spec:
   source:
     repoURL: https://gitlab.com/jetstream-cloud/jetstream2/eot/hubs/gitops.git
     targetRevision: main
-    path: argo/clusters/ancillary
+    path: argo/clusters/community
   syncPolicy:
     automated:
       prune: true
