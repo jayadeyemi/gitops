@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: community-monitoring
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  project: community-hubs
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  source:
+    repoURL: https://gitlab.com/jetstream-cloud/jetstream2/eot/hubs/config.git
+    targetRevision: main
+    path: .
+    plugin:
+      name: helm-secrets
+      env:
+        - name: HELM_CHART
+          value: prometheus-community/kube-prometheus-stack
+        - name: HELM_VERSION
+          value: 84.3.0
+        - name: VALUES_1
+          value: projects/community/values/monitoring.yaml
+        - name: VALUES_2
+          value: projects/community/secrets/monitoring.sops.yaml
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
