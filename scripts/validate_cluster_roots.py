@@ -99,7 +99,7 @@ def main() -> int:
     for file_name, expected in SAFE_ROOTS.items():
         validate_root(ROOT_DIR / file_name, expected, errors)
 
-    validate_project("community-hubs", {"argocd", "monitoring", "registry-cache"}, errors)
+    validate_project("community-hubs", {"argocd", "monitoring", "registry-cache", "kube-system"}, errors)
     validate_project("nairr250532-hubs", {"argocd", "jhub"}, errors)
     validate_project("soc260005-hubs", {"argocd", "jhub-staging", "jhub-prod"}, errors)
 
