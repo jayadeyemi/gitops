@@ -181,6 +181,7 @@ package validate
 		syncPolicy: syncOptions: [
 			#CreateNamespace,
 			"ServerSideApply=true",
+			"DisableClientSideApplyMigration=true",
 		]
 		source: plugin: env: [
 			{name: "HELM_CHART", value: "prometheus-community/kube-prometheus-stack"},
