@@ -38,7 +38,7 @@ package validate
 				selfHeal: true
 				...
 			}
-			syncOptions: [#CreateNamespace]
+			syncOptions: [...string] & [#CreateNamespace, ...]
 			...
 		}
 		...
@@ -165,7 +165,7 @@ package validate
 				selfHeal: true
 				...
 			}
-			syncOptions: [#CreateNamespace]
+			syncOptions: [...string] & [#CreateNamespace, ...]
 			...
 		}
 		...
@@ -178,6 +178,10 @@ package validate
 	spec: {
 		project: "community-hubs"
 		destination: namespace: "monitoring"
+		syncPolicy: syncOptions: [
+			#CreateNamespace,
+			"ServerSideApply=true",
+		]
 		source: plugin: env: [
 			{name: "HELM_CHART", value: "prometheus-community/kube-prometheus-stack"},
 			{name: "HELM_VERSION", value: "84.3.0"},
@@ -274,4 +278,3 @@ package validate
 		"soc260005-prod.yaml",
 	]
 }
-
