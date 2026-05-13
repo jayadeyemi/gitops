@@ -99,16 +99,16 @@ def main() -> int:
     for file_name, expected in SAFE_ROOTS.items():
         validate_root(ROOT_DIR / file_name, expected, errors)
 
-    validate_project("community-hubs", {"argocd", "monitoring", "registry-cache", "kube-system"}, errors)
+    validate_project("community-hubs", {"argocd", "monitoring", "registry-cache", "kube-system", "jhub-prod"}, errors)
     validate_project("nairr250532-hubs", {"argocd", "jhub"}, errors)
     validate_project("soc260005-hubs", {"argocd", "jhub-staging", "jhub-prod"}, errors)
 
-    validate_apps("community", "community-hubs", {"monitoring.yaml", "registry-cache.yaml"}, errors)
+    validate_apps("community", "community-hubs", {"monitoring.yaml", "registry-cache.yaml", "community-jhub-prod.yaml"}, errors)
     validate_apps("nairr250532", "nairr250532-hubs", {"nairr250532-main.yaml"}, errors)
     validate_apps("soc260005", "soc260005-hubs", {"soc260005-staging.yaml", "soc260005-prod.yaml"}, errors)
     validate_cluster_bundle(
         "community",
-        ["project.yaml", "registry-cache.yaml", "monitoring.yaml"],
+        ["project.yaml", "registry-cache.yaml", "monitoring.yaml", "community-jhub-prod.yaml"],
         errors,
     )
     validate_cluster_bundle(

@@ -25,6 +25,8 @@ check '#CommunityMonitoringApp' argo/apps/community/monitoring.yaml
 check '#CommunityMonitoringApp' argo/clusters/community/monitoring.yaml
 check '#CommunityRegistryCacheApp' argo/apps/community/registry-cache.yaml
 check '#CommunityRegistryCacheApp' argo/clusters/community/registry-cache.yaml
+check '#CommunityJhubProdApp' argo/apps/community/community-jhub-prod.yaml
+check '#CommunityJhubProdApp' argo/clusters/community/community-jhub-prod.yaml
 check '#Nairr250532MainApp' argo/apps/nairr250532/nairr250532-main.yaml
 check '#Nairr250532MainApp' argo/clusters/nairr250532/nairr250532-main.yaml
 check '#Soc260005StagingApp' argo/apps/soc260005/soc260005-staging.yaml
@@ -37,4 +39,3 @@ check '#Nairr250532Kustomization' argo/clusters/nairr250532/kustomization.yaml
 check '#Soc260005Kustomization' argo/clusters/soc260005/kustomization.yaml
 
 echo "cue validation passed"
-

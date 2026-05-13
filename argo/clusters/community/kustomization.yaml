@@ -4,3 +4,4 @@ resources:
   - project.yaml
   - registry-cache.yaml
   - monitoring.yaml
+  - community-jhub-prod.yaml
