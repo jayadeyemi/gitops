@@ -211,6 +211,10 @@ package validate
 	spec: {
 		project: "community-hubs"
 		destination: namespace: "jhub-prod"
+		syncPolicy: automated: {
+			prune:    true
+			selfHeal: true
+		}
 		source: plugin: env: [
 			{name: "HELM_CHART", value: "jupyterhub/jupyterhub"},
 			{name: "HELM_VERSION", value: "4.3.4"},

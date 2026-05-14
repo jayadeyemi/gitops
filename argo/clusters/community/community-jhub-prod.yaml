@@ -34,5 +34,8 @@ spec:
         - name: VALUES_6
           value: projects/community/secrets/prod-access.sops.yaml
   syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
     syncOptions:
       - CreateNamespace=true
