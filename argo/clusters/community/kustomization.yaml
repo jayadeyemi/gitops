@@ -5,3 +5,4 @@ resources:
   - registry-cache.yaml
   - monitoring.yaml
   - community-jhub-prod.yaml
+  - community-jhub-test.yaml

@@ -1,0 +1,40 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: community-jhub-test
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  project: community-hubs
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: jhub-test
+  source:
+    repoURL: https://gitlab.com/jetstream-cloud/jetstream2/eot/hubs/config.git
+    targetRevision: main
+    path: .
+    plugin:
+      name: helm-secrets
+      env:
+        - name: HELM_CHART
+          value: jupyterhub/jupyterhub
+        - name: HELM_VERSION
+          value: 4.3.4
+        - name: VALUES_1
+          value: projects/community/values/base.yaml
+        - name: VALUES_2
+          value: projects/community/values/test.yaml
+        - name: VALUES_3
+          value: projects/community/values/test-static-homes.yaml
+        - name: VALUES_4
+          value: projects/community/values/test-access.yaml
+        - name: VALUES_5
+          value: projects/community/secrets/binderhub-hub-service-token.values.sops.yaml
+        - name: VALUES_6
+          value: projects/community/secrets/test-access.sops.yaml
+  syncPolicy:
+    automated:
+      prune: true
+    syncOptions:
+      - CreateNamespace=true

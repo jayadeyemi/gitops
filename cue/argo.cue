@@ -111,6 +111,7 @@ package validate
 		{namespace: "registry-cache"},
 		{namespace: "kube-system"},
 		{namespace: "jhub-prod"},
+		{namespace: "jhub-test"},
 	]
 }
 
@@ -163,7 +164,7 @@ package validate
 		syncPolicy: {
 			automated?: {
 				prune:    true
-				selfHeal: true
+				selfHeal?: true
 				...
 			}
 			syncOptions: [...string] & [#CreateNamespace, ...]
@@ -228,6 +229,28 @@ package validate
 	}
 }
 
+#CommunityJhubTestApp: #HelmSecretsApp & {
+	metadata: name: "community-jhub-test"
+	spec: {
+		project: "community-hubs"
+		destination: namespace: "jhub-test"
+		syncPolicy: automated: {
+			prune: true
+			selfHeal?: _|_
+		}
+		source: plugin: env: [
+			{name: "HELM_CHART", value: "jupyterhub/jupyterhub"},
+			{name: "HELM_VERSION", value: "4.3.4"},
+			{name: "VALUES_1", value: "projects/community/values/base.yaml"},
+			{name: "VALUES_2", value: "projects/community/values/test.yaml"},
+			{name: "VALUES_3", value: "projects/community/values/test-static-homes.yaml"},
+			{name: "VALUES_4", value: "projects/community/values/test-access.yaml"},
+			{name: "VALUES_5", value: "projects/community/secrets/binderhub-hub-service-token.values.sops.yaml"},
+			{name: "VALUES_6", value: "projects/community/secrets/test-access.sops.yaml"},
+		]
+	}
+}
+
 #Nairr250532MainApp: #HelmSecretsApp & {
 	metadata: name: "nairr250532-main"
 	spec: {
@@ -286,6 +309,7 @@ package validate
 		"registry-cache.yaml",
 		"monitoring.yaml",
 		"community-jhub-prod.yaml",
+		"community-jhub-test.yaml",
 	]
 }
 

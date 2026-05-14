@@ -27,6 +27,8 @@ check '#CommunityRegistryCacheApp' argo/apps/community/registry-cache.yaml
 check '#CommunityRegistryCacheApp' argo/clusters/community/registry-cache.yaml
 check '#CommunityJhubProdApp' argo/apps/community/community-jhub-prod.yaml
 check '#CommunityJhubProdApp' argo/clusters/community/community-jhub-prod.yaml
+check '#CommunityJhubTestApp' argo/apps/community/community-jhub-test.yaml
+check '#CommunityJhubTestApp' argo/clusters/community/community-jhub-test.yaml
 check '#Nairr250532MainApp' argo/apps/nairr250532/nairr250532-main.yaml
 check '#Nairr250532MainApp' argo/clusters/nairr250532/nairr250532-main.yaml
 check '#Soc260005StagingApp' argo/apps/soc260005/soc260005-staging.yaml
