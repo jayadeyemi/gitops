@@ -110,6 +110,7 @@ package validate
 		{namespace: "monitoring"},
 		{namespace: "registry-cache"},
 		{namespace: "kube-system"},
+		{namespace: "jhub-prod"},
 	]
 }
 
@@ -205,6 +206,28 @@ package validate
 	}
 }
 
+#CommunityJhubProdApp: #HelmSecretsApp & {
+	metadata: name: "community-jhub-prod"
+	spec: {
+		project: "community-hubs"
+		destination: namespace: "jhub-prod"
+		syncPolicy: automated: {
+			prune:    true
+			selfHeal: true
+		}
+		source: plugin: env: [
+			{name: "HELM_CHART", value: "jupyterhub/jupyterhub"},
+			{name: "HELM_VERSION", value: "4.3.4"},
+			{name: "VALUES_1", value: "projects/community/values/base.yaml"},
+			{name: "VALUES_2", value: "projects/community/values/prod.yaml"},
+			{name: "VALUES_3", value: "projects/community/values/prod-static-homes.yaml"},
+			{name: "VALUES_4", value: "projects/community/values/prod-access.yaml"},
+			{name: "VALUES_5", value: "projects/community/secrets/binderhub-hub-service-token-prod.values.sops.yaml"},
+			{name: "VALUES_6", value: "projects/community/secrets/prod-access.sops.yaml"},
+		]
+	}
+}
+
 #Nairr250532MainApp: #HelmSecretsApp & {
 	metadata: name: "nairr250532-main"
 	spec: {
@@ -262,6 +285,7 @@ package validate
 		"project.yaml",
 		"registry-cache.yaml",
 		"monitoring.yaml",
+		"community-jhub-prod.yaml",
 	]
 }
 

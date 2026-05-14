@@ -17,7 +17,7 @@ cluster_root_validation:
   - uv run --with pyyaml python scripts/validate_cluster_roots.py
 cue_validation:
   stage: test
-  image: quay.io/projectquay/golang:1.25@sha256:a92e2f8b8044462fcfe9e0a86f24833df4b426d6c73ae653776f7d7b70d90685
+  image: quay.io/projectquay/golang:1.25@sha256:4a53e58a2f0ddd77bae0973654d20da7b7e4fd8b7c2807b0644ce0b12105b2f0
   variables:
     CUE_VERSION: v0.15.4
     GOBIN: "$CI_PROJECT_DIR/.bin"

@@ -1,0 +1,41 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: community-jhub-prod
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  project: community-hubs
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: jhub-prod
+  source:
+    repoURL: https://gitlab.com/jetstream-cloud/jetstream2/eot/hubs/config.git
+    targetRevision: main
+    path: .
+    plugin:
+      name: helm-secrets
+      env:
+        - name: HELM_CHART
+          value: jupyterhub/jupyterhub
+        - name: HELM_VERSION
+          value: 4.3.4
+        - name: VALUES_1
+          value: projects/community/values/base.yaml
+        - name: VALUES_2
+          value: projects/community/values/prod.yaml
+        - name: VALUES_3
+          value: projects/community/values/prod-static-homes.yaml
+        - name: VALUES_4
+          value: projects/community/values/prod-access.yaml
+        - name: VALUES_5
+          value: projects/community/secrets/binderhub-hub-service-token-prod.values.sops.yaml
+        - name: VALUES_6
+          value: projects/community/secrets/prod-access.sops.yaml
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
