@@ -245,8 +245,9 @@ package validate
 			{name: "VALUES_2", value: "projects/community/values/test.yaml"},
 			{name: "VALUES_3", value: "projects/community/values/test-static-homes.yaml"},
 			{name: "VALUES_4", value: "projects/community/values/test-access.yaml"},
-			{name: "VALUES_5", value: "projects/community/secrets/binderhub-hub-service-token.values.sops.yaml"},
-			{name: "VALUES_6", value: "projects/community/secrets/test-access.sops.yaml"},
+			{name: "VALUES_5", value: "projects/community/values/openstack-authz.yaml"},
+			{name: "VALUES_6", value: "projects/community/secrets/binderhub-hub-service-token.values.sops.yaml"},
+			{name: "VALUES_7", value: "projects/community/secrets/test-access.sops.yaml"},
 		]
 	}
 }

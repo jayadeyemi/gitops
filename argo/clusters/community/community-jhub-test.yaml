@@ -30,8 +30,10 @@ spec:
         - name: VALUES_4
           value: projects/community/values/test-access.yaml
         - name: VALUES_5
-          value: projects/community/secrets/binderhub-hub-service-token.values.sops.yaml
+          value: projects/community/values/openstack-authz.yaml
         - name: VALUES_6
+          value: projects/community/secrets/binderhub-hub-service-token.values.sops.yaml
+        - name: VALUES_7
           value: projects/community/secrets/test-access.sops.yaml
   syncPolicy:
     automated:
