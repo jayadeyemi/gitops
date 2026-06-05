@@ -92,6 +92,62 @@ def validate_cluster_bundle(cluster_name: str, expected_resources: list[str], er
         expect((bundle_dir / resource).exists(), f"{path}: missing bundled resource {resource}", errors)
 
 
+def validate_community_bootstrap(errors: list[str]) -> None:
+    bootstrap_dir = ARGO_ROOT / "bootstrap" / "community"
+    kustomization_path = bootstrap_dir / "kustomization.yaml"
+    data = load_yaml(kustomization_path)
+    expect(data.get("kind") == "Kustomization", f"{kustomization_path}: kind must be Kustomization", errors)
+    expect(data.get("namespace") == "argocd", f"{kustomization_path}: namespace must be argocd", errors)
+    expect(
+        data.get("resources")
+        == [
+            "namespace.yaml",
+            "https://raw.githubusercontent.com/argoproj/argo-cd/v3.3.9/manifests/install.yaml",
+            "argocd-cmp-cm.yaml",
+        ],
+        f"{kustomization_path}: resources mismatch",
+        errors,
+    )
+    expect(
+        data.get("patches")
+        == [
+            {"path": "patches/workload-resources.yaml"},
+            {"path": "patches/repo-server-helm-secrets.yaml"},
+        ],
+        f"{kustomization_path}: patches mismatch",
+        errors,
+    )
+    for relative in [
+        "namespace.yaml",
+        "argocd-cmp-cm.yaml",
+        "patches/workload-resources.yaml",
+        "patches/repo-server-helm-secrets.yaml",
+        "README.md",
+    ]:
+        expect((bootstrap_dir / relative).exists(), f"{bootstrap_dir}: missing {relative}", errors)
+
+    cmp_text = (bootstrap_dir / "argocd-cmp-cm.yaml").read_text()
+    expect("name: helm-secrets" in cmp_text, "argocd-cmp-cm.yaml: missing helm-secrets plugin", errors)
+    expect("--include-crds" in cmp_text, "argocd-cmp-cm.yaml: helm template must include CRDs", errors)
+    expect("sops -d" in cmp_text, "argocd-cmp-cm.yaml: plugin must decrypt SOPS values", errors)
+
+    repo_patch = (bootstrap_dir / "patches" / "repo-server-helm-secrets.yaml").read_text()
+    for required in ["install-sops", "argocd-cmp-server", "sops-age-key", "ephemeral-storage: 1Gi"]:
+        expect(required in repo_patch, f"repo-server-helm-secrets.yaml: missing {required}", errors)
+
+    resources_patch = (bootstrap_dir / "patches" / "workload-resources.yaml").read_text()
+    for required in [
+        "argocd-applicationset-controller",
+        "argocd-dex-server",
+        "argocd-notifications-controller",
+        "argocd-redis",
+        "argocd-server",
+        "argocd-application-controller",
+        "ephemeral-storage",
+    ]:
+        expect(required in resources_patch, f"workload-resources.yaml: missing {required}", errors)
+
+
 def main() -> int:
     errors: list[str] = []
 
@@ -121,6 +177,7 @@ def main() -> int:
         ["project.yaml", "soc260005-staging.yaml", "soc260005-prod.yaml"],
         errors,
     )
+    validate_community_bootstrap(errors)
 
     if errors:
         for err in errors:
