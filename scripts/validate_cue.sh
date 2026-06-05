@@ -39,5 +39,6 @@ check '#Soc260005ProdApp' argo/clusters/soc260005/soc260005-prod.yaml
 check '#CommunityKustomization' argo/clusters/community/kustomization.yaml
 check '#Nairr250532Kustomization' argo/clusters/nairr250532/kustomization.yaml
 check '#Soc260005Kustomization' argo/clusters/soc260005/kustomization.yaml
+check '#CommunityBootstrapKustomization' argo/bootstrap/community/kustomization.yaml
 
 echo "cue validation passed"

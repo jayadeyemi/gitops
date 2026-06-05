@@ -328,3 +328,16 @@ package validate
 		"soc260005-prod.yaml",
 	]
 }
+
+#CommunityBootstrapKustomization: #Kustomization & {
+	namespace: "argocd"
+	resources: [
+		"namespace.yaml",
+		"https://raw.githubusercontent.com/argoproj/argo-cd/v3.3.9/manifests/install.yaml",
+		"argocd-cmp-cm.yaml",
+	]
+	patches: [
+		{path: "patches/workload-resources.yaml"},
+		{path: "patches/repo-server-helm-secrets.yaml"},
+	]
+}
